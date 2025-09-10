@@ -5,8 +5,8 @@ import './globals.css';
 const inter = Inter({ subsets: ['latin'] });
 
 export const metadata: Metadata = {
-  title: 'Finance Hub',
-  description: 'Your Personal Investment Dashboard',
+  title: 'FinanceHub - Real-Time Market Data & Financial News',
+  description: 'Track stocks, crypto, and market indices with real-time data',
 };
 
 export default function RootLayout({
@@ -17,9 +17,7 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body className={inter.className}>
-        <div className="min-h-screen bg-gray-50">
-          {children}
-        </div>
+        {children}
       </body>
     </html>
   );
