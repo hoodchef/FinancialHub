@@ -1,51 +1,20 @@
-'use client';
-
-import { useState } from 'react';
-import Header from '../components/modern/Header';
-import MarketOverview from '../components/modern/MarketOverview';
-import TrendingStocks from '../components/modern/TrendingStocks';
-import NewsPanel from '../components/modern/NewsPanel';
-import CryptoTracker from '../components/modern/CryptoTracker';
+import TerminalHeader from '@/components/terminal/TerminalHeader';
+import TickerTape from '@/components/terminal/TickerTape';
+import MarketSummary from '@/components/terminal/MarketSummary';
+import TerminalNewsFeed from '@/components/terminal/TerminalNewsFeed';
 
 export default function HomePage() {
-  const [selectedView, setSelectedView] = useState('markets');
-
   return (
-    <div className="min-h-screen bg-gray-50">
-      {/* New Professional Header */}
-      <Header />
-
-      {/* Main Content */}
-      <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-        {selectedView === 'markets' && (
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-            <div className="lg:col-span-2 space-y-8">
-              <MarketOverview />
-              <TrendingStocks />
-            </div>
-            <div>
-              <NewsPanel />
-            </div>
-          </div>
-        )}
-
-        {selectedView === 'stocks' && (
-          <div>
-            <TrendingStocks fullPage />
-          </div>
-        )}
-
-        {selectedView === 'crypto' && (
-          <div>
-            <CryptoTracker />
-          </div>
-        )}
-
-        {selectedView === 'news' && (
-          <div>
-            <NewsPanel fullPage />
-          </div>
-        )}
+    <div className="min-h-screen bg-black text-white">
+      <TerminalHeader />
+      <TickerTape />
+      <main className="max-w-7xl mx-auto p-4 grid grid-cols-1 lg:grid-cols-3 gap-4">
+        <section className="lg:col-span-2 space-y-4">
+          <MarketSummary />
+        </section>
+        <section className="lg:col-span-1 h-full">
+          <TerminalNewsFeed />
+        </section>
       </main>
     </div>
   );
