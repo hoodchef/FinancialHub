@@ -27,7 +27,7 @@ export default function TerminalNewsFeed() {
     };
 
     loadNews();
-    const interval = setInterval(loadNews, 1000 * 60 * 5); // Refresh every 5 minutes
+    const interval = setInterval(loadNews, 1000 * 60 * 5);
     return () => {
       isMounted = false;
       clearInterval(interval);
@@ -64,14 +64,3 @@ export default function TerminalNewsFeed() {
   );
 }
 
-=======
-import NewsFeed from '@/components/dashboard/NewsFeed';
-
-export default function TerminalNewsFeed() {
-  return (
-    <div className="bg-black text-white border border-white/20 h-full overflow-y-auto">
-      <NewsFeed />
-    </div>
-  );
-}
-main
