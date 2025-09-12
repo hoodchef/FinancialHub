@@ -8,11 +8,19 @@ export default function Header() {
   const [indices, setIndices] = useState<any[]>([]);
   const [metals, setMetals] = useState<any[]>([]);
   const [loading, setLoading] = useState(true);
+  const [currentTime, setCurrentTime] = useState('');
 
   useEffect(() => {
     loadMarketData();
     const interval = setInterval(loadMarketData, 30000); // Update every 30 seconds
     return () => clearInterval(interval);
+  }, []);
+
+  useEffect(() => {
+    const update = () => setCurrentTime(new Date().toLocaleTimeString());
+    update();
+    const timer = setInterval(update, 1000);
+    return () => clearInterval(timer);
   }, []);
 
   const loadMarketData = async () => {
@@ -60,22 +68,29 @@ export default function Header() {
       <div className="px-4 lg:px-6">
         <div className="flex items-center justify-between h-16">
           {/* Left side - Logo and Search */}
-          <div className="flex items-center space-x-8">
-            <div className="flex items-center space-x-2">
-              <div className="w-8 h-8 bg-gradient-to-br from-blue-500 to-blue-600 rounded-lg flex items-center justify-center">
-                <span className="text-white font-bold text-lg">F</span>
-              </div>
-              <h1 className="text-xl font-semibold text-gray-900">
-                Finance<span className="text-blue-600">Hub</span>
-              </h1>
+        <div className="flex items-center space-x-8">
+          <div className="flex items-center space-x-2">
+            <div className="w-8 h-8 bg-gradient-to-br from-blue-500 to-blue-600 rounded-lg flex items-center justify-center">
+              <span className="text-white font-bold text-lg">F</span>
             </div>
-            <div className="hidden md:block">
-              <SearchBar />
-            </div>
+            <h1 className="text-xl font-semibold text-gray-900">
+              Finance<span className="text-blue-600">Hub</span>
+            </h1>
           </div>
+          <div className="hidden md:block">
+            <SearchBar />
+          </div>
+        </div>
+        {/* Current time */}
+        <div
+          className="hidden md:block font-mono text-sm text-gray-600"
+          suppressHydrationWarning
+        >
+          {currentTime}
+        </div>
 
-          {/* Right side - Market Indices Box */}
-          <div className="hidden lg:flex items-center bg-gray-50 rounded-lg px-4 py-2 border border-gray-200">
+        {/* Right side - Market Indices Box */}
+        <div className="hidden lg:flex items-center bg-gray-50 rounded-lg px-4 py-2 border border-gray-200">
             {loading ? (
               <div className="flex items-center space-x-6 animate-pulse">
                 {[1, 2, 3].map(i => (
